@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    margin: 0;
+    overscroll-behavior-y: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-num {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic ambient space background */
+.app-ambient {
+  background-color: #f4f4f6;
+  background-image: radial-gradient(
+    ellipse 70% 38% at 50% -6%,
+    rgba(255, 255, 255, 0.95),
+    transparent 70%
+  );
+}
+
+.dark .app-ambient {
+  background-color: #060608;
+  background-image: radial-gradient(
+    ellipse 70% 38% at 50% -6%,
+    rgba(255, 255, 255, 0.045),
+    transparent 70%
+  );
+}
+
+/* Frosted glass surface panel with specular top hairline */
+.surface-panel {
+  @apply rounded-2xl border border-black/[0.07] bg-white/85 backdrop-blur-md shadow-[0_1px_2px_rgba(0,0,0,0.03),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:border-white/[0.08] dark:bg-zinc-900/50 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
+}
+
+/* Subtle matte crimson diagonal stripe pattern for "Falta Pagar" segment of flow bar */
+.flow-pending-stripe {
+  background-color: rgba(244, 63, 94, 0.2);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.5) 3px,
+    rgba(255, 255, 255, 0.5) 6px
+  );
+}
+
+.dark .flow-pending-stripe {
+  background-color: rgba(251, 113, 133, 0.24);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(6, 6, 8, 0.48) 3px,
+    rgba(6, 6, 8, 0.48) 6px
+  );
+}
+
+/* Splash Screen ambient central halo */
+.splash-halo-light {
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(9, 9, 11, 0.045) 0%,
+    rgba(9, 9, 11, 0.01) 36%,
+    transparent 64%
+  );
+}
+
+.dark .splash-halo-dark {
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.02) 34%,
+    transparent 64%
+  );
+}
+
+/* Precision SVG stroke-dashoffset trace animations (complete within ~1.2s) */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: var(--dash-len);
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.meridian-trace-ring {
+  --dash-len: 170;
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  animation: drawStroke 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.meridian-trace-ellipse {
+  --dash-len: 176;
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: drawStroke 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.meridian-trace-axis {
+  --dash-len: 72;
+  stroke-dasharray: 72;
+  stroke-dashoffset: 72;
+  animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+@keyframes coreReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.meridian-core-reveal {
+  transform-origin: 40px 40px;
+  opacity: 0;
+  animation: coreReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
+}
+
+/* Blur-to-sharp title reveal */
+@keyframes titleBlurSharp {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.meridian-title-reveal {
+  opacity: 0;
+  animation: titleBlurSharp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+/* Ultra-thin 1px gliding light beam */
+@keyframes beamGlide {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.meridian-beam {
+  animation: beamGlide 2.2s cubic-bezier(0.45, 0, 0.25, 1) 0.35s forwards;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.42s ease-in-out;
+}
